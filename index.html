@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Thiệp Mời Tốt Nghiệp</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  background: radial-gradient(circle at top, #0a1a3a, #02010f);
+  overflow: hidden;
+  height: 100vh;
+  color: #fff;
+}
+
+/* 🌌 Sao nền */
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
+  border-radius: 50%;
+  animation: twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle {
+  0% { opacity: 0.2; }
+  100% { opacity: 1; }
+}
+
+/* ☄️ Sao băng */
+.meteor {
+  position: absolute;
+  width: 180px;
+  height: 2px;
+  background: linear-gradient(90deg, white, transparent);
+  opacity: 0.9;
+  transform: rotate(-45deg);
+  animation: meteor 2.5s linear infinite;
+}
+
+@keyframes meteor {
+  0% {
+    transform: translate(-200px, -200px) rotate(-45deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(120vw, 120vh) rotate(-45deg);
+    opacity: 0;
+  }
+}
+
+/* ❄️ Tuyết mỏng bay xiên */
+.snow {
+  position: absolute;
+  top: -10px;
+  width: 6px;
+  height: 6px;
+  background: rgba(255,255,255,0.9);
+  border-radius: 50%;
+  animation: snowFall linear infinite;
+}
+
+@keyframes snowFall {
+  0% { transform: translate(0, 0); opacity: 0.9; }
+  100% { transform: translate(80px, 110vh); opacity: 0; }
+}
+
+/* 🎆 Pháo hoa */
+.firework {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: transparent;
+  border-radius: 50%;
+  box-shadow:
+    0 -40px #ffdd55,
+    28px -28px #ff5588,
+    40px 0 #55ffdd,
+    28px 28px #55aaff,
+    0 40px #aa55ff,
+    -28px 28px #ff5555,
+    -40px 0 #55ff55,
+    -28px -28px #ffaa00;
+  animation: explode 1s ease-out forwards;
+}
+
+@keyframes explode {
+  0% { transform: scale(0.2); opacity: 1; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+/* 🌊 Sóng biển 3 tầng */
+.ocean {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 55%;
+  overflow: hidden;
+}
+
+.wave {
+  position: absolute;
+  width: 200%;
+  height: 100%;
+  background: radial-gradient(circle at 50% 120%, #0a5cff 40%, #02152b 75%);
+  border-radius: 1000px 1000px 0 0;
+  opacity: 0.4;
+}
+
+.wave1 {
+  animation: waveMove 12s linear infinite, tide 8s ease-in-out infinite;
+  bottom: 0;
+}
+
+.wave2 {
+  animation: waveMove 18s linear infinite reverse, tide 10s ease-in-out infinite;
+  bottom: 20px;
+  opacity: 0.3;
+}
+
+.wave3 {
+  animation: waveMove 25s linear infinite, tide 12s ease-in-out infinite;
+  bottom: 40px;
+  opacity: 0.25;
+}
+
+@keyframes waveMove {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes tide {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+/* 🎴 Card chính */
+.card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 360px;
+  max-width: 90%;
+  transform: translate(-50%, -50%) scale(0.8);
+  background: linear-gradient(180deg, rgba(0,0,0,0.6), rgba(10,30,80,0.8));
+  border-radius: 20px;
+  padding: 30px 20px;
+  box-shadow: 0 0 40px rgba(100,150,255,0.5);
+  text-align: center;
+  opacity: 0;
+  animation: openCard 1.5s ease forwards;
+}
+
+@keyframes openCard {
+  to {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+}
+
+/* 🎓 Mũ tốt nghiệp */
+.cap {
+  font-size: 50px;
+  margin-bottom: 10px;
+}
+
+/* ✨ Tiêu đề */
+.title {
+  font-size: 22px;
+  letter-spacing: 2px;
+  color: #9fdcff;
+  text-shadow: 0 0 10px #4fc3ff;
+  margin-bottom: 10px;
+}
+
+.name {
+  font-size: 28px;
+  font-weight: bold;
+  background: linear-gradient(90deg, #00eaff, #ffffff, #00eaff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: glowText 3s infinite alternate;
+}
+
+@keyframes glowText {
+  from { text-shadow: 0 0 10px #00eaff; }
+  to { text-shadow: 0 0 25px #ffffff; }
+}
+
+.subtitle {
+  font-size: 16px;
+  margin: 8px 0;
+  color: #d0ecff;
+}
+
+.date {
+  font-size: 15px;
+  margin-top: 10px;
+  color: #ffffff;
+}
+
+/* 🌊 Phản chiếu chữ */
+.reflection {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  transform: scaleY(-1);
+  opacity: 0.25;
+  filter: blur(2px);
+  background: linear-gradient(transparent, rgba(0,0,0,0.6));
+}
+
+/* ⭐ Nút xác nhận */
+button {
+  margin-top: 20px;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(90deg, #00eaff, #0055ff);
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 0 15px #00eaff;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 25px #00eaff;
+}
+
+/* 🧑 Popup nhập tên */
+.popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.7);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+}
+
+.popup-box {
+  background: linear-gradient(180deg, #041a3d, #020b1f);
+  padding: 25px;
+  border-radius: 15px;
+  width: 90%;
+  max-width: 320px;
+  text-align: center;
+  box-shadow: 0 0 30px rgba(0,200,255,0.6);
+}
+
+.popup-box h2 {
+  margin-bottom: 15px;
+  color: #aeeaff;
+}
+
+.popup-box input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+  margin-bottom: 15px;
+  font-size: 16px;
+}
+
+.popup-box button {
+  width: 100%;
+}
+
+/* ☄️ Nhiều sao băng */
+.meteor:nth-child(1) { top: 5%; left: -30%; animation-delay: 0s; }
+.meteor:nth-child(2) { top: 15%; left: -40%; animation-delay: 1.5s; }
+.meteor:nth-child(3) { top: 25%; left: -35%; animation-delay: 3s; }
+.meteor:nth-child(4) { top: 35%; left: -45%; animation-delay: 4.5s; }
+
+</style>
+</head>
+<body>
+
+<!-- ⭐ Sao nền -->
+<script>
+for(let i=0;i<140;i++){
+  const star=document.createElement("div");
+  star.className="star";
+  star.style.top=Math.random()*100+"%";
+  star.style.left=Math.random()*100+"%";
+  star.style.animationDuration=2+Math.random()*4+"s";
+  document.body.appendChild(star);
+}
+</script>
+
+<!-- ☄️ Sao băng -->
+<div class="meteor"></div>
+<div class="meteor"></div>
+<div class="meteor"></div>
+<div class="meteor"></div>
+
+<!-- 🎴 Card -->
+<div class="card">
+  <div class="cap">🎓</div>
+  <div class="title">TRƯỜNG THCS XUÂN HÒA</div>
+  <div class="name">Dương Minh Hiếu</div>
+  <div class="subtitle">Trân trọng kính mời bạn đến tham dự lễ tốt nghiệp</div>
+  <div class="date">⏰ 10:00 • 📅 08/02/2026</div>
+  <button onclick="openPopup()">✨ Xác nhận tham dự</button>
+
+  <!-- Phản chiếu -->
+  <div class="reflection">
+    <div class="cap">🎓</div>
+    <div class="title">TRƯỜNG THCS XUÂN HÒA</div>
+    <div class="name">Dương Minh Hiếu</div>
+  </div>
+</div>
+
+<!-- 🌊 Sóng biển -->
+<div class="ocean">
+  <div class="wave wave1"></div>
+  <div class="wave wave2"></div>
+  <div class="wave wave3"></div>
+</div>
+
+<!-- 🧑 Popup -->
+<div class="popup" id="popup">
+  <div class="popup-box">
+    <h2>Nhập tên người tham dự</h2>
+    <input type="text" id="guestName" placeholder="Nhập tên của bạn...">
+    <button onclick="confirmAttend()">🎉 Xác nhận</button>
+  </div>
+</div>
+
+<script>
+function openPopup() {
+  document.getElementById("popup").style.display = "flex";
+}
+
+function confirmAttend() {
+  const name = document.getElementById("guestName").value.trim();
+  if(name==="") {
+    alert("Vui lòng nhập tên!");
+    return;
+  }
+  document.getElementById("popup").style.display = "none";
+  launchFireworks();
+  alert("🎊 Cảm ơn " + name + " đã xác nhận tham dự!");
+}
+
+/* 🎆 Pháo hoa */
+function launchFireworks() {
+  for(let i=0;i<14;i++){
+    setTimeout(()=>{
+      const fw=document.createElement("div");
+      fw.className="firework";
+      fw.style.left=Math.random()*100+"%";
+      fw.style.top=Math.random()*50+"%";
+      document.body.appendChild(fw);
+      setTimeout(()=>fw.remove(),1000);
+    }, i*250);
+  }
+}
+
+/* ❄️ Tuyết mạnh hơn, bay xiên */
+function createSnow() {
+  const snow = document.createElement("div");
+  snow.className = "snow";
+  snow.style.left = Math.random() * 100 + "vw";
+  snow.style.animationDuration = 4 + Math.random() * 5 + "s";
+  snow.style.opacity = Math.random();
+  snow.style.transform = `scale(${0.5 + Math.random()})`;
+  document.body.appendChild(snow);
+  setTimeout(() => snow.remove(), 10000);
+}
+setInterval(createSnow, 120);
+</script>
+
+</body>
+</html>
